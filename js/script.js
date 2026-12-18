@@ -30,6 +30,7 @@ reveal.forEach((element) => {
 // Formulário
 
 
+
 /* =========================================================
    CONTACT FORM
    ========================================================= */
@@ -62,22 +63,44 @@ if (projectForm && formSuccess) {
 
             const result = await response.json();
 
-if (result.success) {
+            if (result.success) {
 
-    projectForm.reset();
+                projectForm.reset();
 
-    formSuccess.classList.add("is-visible");
+                formSuccess.classList.add("is-visible");
 
-} else {
+                // Google Ads conversion
+                if (typeof gtag === "function") {
+                    gtag("event", "conversion", {
+                        send_to: "AW-18640871383/K0l8CO7rtM8dENe_1LhF"
+                    });
+                }
 
-    console.error("Web3Forms:", result);
+            } else {
 
-    alert(
-        result.message ||
-        "Unable to send the form."
-    );
+                console.error("Web3Forms:", result);
+
+                alert(
+                    result.message ||
+                    "Unable to send the form."
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error("Form error:", error);
+
+            alert(
+                "Unable to send the form. Please try again."
+            );
+
+        }
+
+    });
 
 }
+
 
 
 /* =========================================================
