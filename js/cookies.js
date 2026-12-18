@@ -1,3 +1,4 @@
+
 /* =========================================================
    COOKIE CONSENT
    ========================================================= */
@@ -55,34 +56,6 @@ function getCookiePreferences() {
    SAVE PREFERENCES
    ========================================================= */
 
-function updateGoogleConsent(preferences) {
-
-    if (typeof gtag !== "function") {
-        return;
-    }
-
-    gtag('consent', 'update', {
-
-        analytics_storage:
-            preferences.analytics ? 'granted' : 'denied',
-
-        ad_storage:
-            preferences.marketing ? 'granted' : 'denied',
-
-        ad_user_data:
-            preferences.marketing ? 'granted' : 'denied',
-
-        ad_personalization:
-            preferences.marketing ? 'granted' : 'denied'
-
-    });
-
-}
-
-
-
-
-
 function saveCookiePreferences(analytics, marketing) {
 
     const preferences = {
@@ -101,8 +74,6 @@ function saveCookiePreferences(analytics, marketing) {
         COOKIE_STORAGE_KEY,
         JSON.stringify(preferences)
     );
-
-   updateGoogleConsent(preferences);
 
     return preferences;
 }
@@ -331,8 +302,5 @@ if (!savedCookiePreferences) {
 
     showCookieBanner();
 
-} else {
-
-    updateGoogleConsent(savedCookiePreferences);
-
 }
+
