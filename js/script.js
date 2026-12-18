@@ -29,9 +29,6 @@ reveal.forEach((element) => {
 
 // Formulário
 
-/* =========================================================
-   CONTACT FORM
-   ========================================================= */
 
 /* =========================================================
    CONTACT FORM
@@ -47,9 +44,7 @@ if (projectForm && formSuccess) {
         event.preventDefault();
 
         if (!projectForm.checkValidity()) {
-
             projectForm.reportValidity();
-
             return;
         }
 
@@ -67,41 +62,64 @@ if (projectForm && formSuccess) {
 
             const result = await response.json();
 
-if (result.success) {
+            if (result.success) {
 
-    projectForm.reset();
+                projectForm.reset();
 
-    formSuccess.classList.add("is-visible");
+                formSuccess.classList.add("is-visible");
 
-    // Verificar consentimento de marketing
-    let marketingConsent = false;
+                // Verificar consentimento de marketing
+                let marketingConsent = false;
 
-    try {
+                try {
 
-        const preferences = JSON.parse(
-            localStorage.getItem("cookiePreferences")
-        );
+                    const preferences = JSON.parse(
+                        localStorage.getItem("cookiePreferences")
+                    );
 
-        marketingConsent =
-            preferences?.marketing === true;
+                    marketingConsent =
+                        preferences?.marketing === true;
 
-    } catch (error) {
+                } catch (error) {
 
-        marketingConsent = false;
+                    marketingConsent = false;
 
-    }
+                }
 
-    // Google Ads Conversion Tracking
-    if (
-        marketingConsent &&
-        typeof gtag === "function"
-    ) {
+                // Google Ads Conversion Tracking
+                if (
+                    marketingConsent &&
+                    typeof gtag === "function"
+                ) {
 
-        gtag('event', 'conversion', {
-            'send_to': 'AW-18640871383/K0l8CO7rtM8dENe_1LhF'
-        });
+                    gtag('event', 'conversion', {
+                        'send_to': 'AW-18640871383/K0l8CO7rtM8dENe_1LhF'
+                    });
 
-    }
+                }
+
+            } else {
+
+                console.error("Web3Forms:", result);
+
+                alert(
+                    result.message ||
+                    "Unable to send the form."
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error("Form error:", error);
+
+            alert(
+                "Unable to send the form. Please try again."
+            );
+
+        }
+
+    });
 
 }
 
