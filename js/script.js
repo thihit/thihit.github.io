@@ -67,34 +67,41 @@ if (projectForm && formSuccess) {
 
             const result = await response.json();
 
-            if (result.success) {
+if (result.success) {
 
-                projectForm.reset();
+    projectForm.reset();
 
-                formSuccess.classList.add("is-visible");
+    formSuccess.classList.add("is-visible");
 
-            } else {
+    // Verificar consentimento de marketing
+    let marketingConsent = false;
 
-                console.error("Web3Forms:", result);
+    try {
 
-                alert(
-                    result.message ||
-                    "Unable to send the form."
-                );
+        const preferences = JSON.parse(
+            localStorage.getItem("cookiePreferences")
+        );
 
-            }
+        marketingConsent =
+            preferences?.marketing === true;
 
-        } catch (error) {
+    } catch (error) {
 
-            console.error("Form error:", error);
+        marketingConsent = false;
 
-            alert(
-                "Unable to send the form. Please try again."
-            );
+    }
 
-        }
+    // Google Ads Conversion Tracking
+    if (
+        marketingConsent &&
+        typeof gtag === "function"
+    ) {
 
-    });
+        gtag('event', 'conversion', {
+            'send_to': 'AW-18640871383/K0l8CO7rtM8dENe_1LhF'
+        });
+
+    }
 
 }
 
